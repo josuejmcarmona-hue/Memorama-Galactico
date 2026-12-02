@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorama Galáctico</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000" id="theme-color-meta">
+</head>
+<body>
+  <div id="stars"></div>
+
+  <!-- ============================= -->
+  <!-- PANTALLA DE INICIO            -->
+  <!-- ============================= -->
+  <section id="start-screen" class="screen active">
+    <h1 class="title-glow">⭐ Memorama Galáctico ⭐</h1>
+    <p class="subtitle">"Que la Fuerza te acompañe"</p>
+
+    <div class="info-card">
+      <h2>📖 Cómo jugar</h2>
+      <ul>
+        <li>Encuentra los <strong>pares de símbolos espaciales</strong>.</li>
+        <li>Haz clic en una carta para voltearla.</li>
+        <li>Si dos coinciden, se quedan descubiertas ✅</li>
+        <li>Si no coinciden, se voltean de nuevo tras 1 segundo ❌</li>
+        <li>Gana cuando descubras todos los pares con el <strong>menor tiempo y movimientos</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h2>🎯 Dificultad</h2>
+      <div class="difficulty-options">
+        <button class="diff-btn" data-diff="easy">🟢 Fácil<br><small>4×2 · 4 pares</small></button>
+        <button class="diff-btn active" data-diff="medium">🟡 Medio<br><small>4×4 · 8 pares</small></button>
+        <button class="diff-btn" data-diff="hard">🔴 Difícil<br><small>5×4 · 10 pares</small></button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>🎨 Color de tu sable</h2>
+      <div class="custom-panel">
+        <input type="color" id="card-color" value="#2E86DE" title="Elige tu color">
+        <div class="preset-colors">
+          <button class="preset" data-color="#2E86DE" style="background:#2E86DE" title="Jedi (Azul)"></button>
+          <button class="preset" data-color="#27AE60" style="background:#27AE60" title="Yoda (Verde)"></button>
+          <button class="preset" data-color="#E74C3C" style="background:#E74C3C" title="Sith (Rojo)"></button>
+          <button class="preset" data-color="#8E44AD" style="background:#8E44AD" title="Windu (Morado)"></button>
+          <button class="preset" data-color="#F1C40F" style="background:#F1C40F" title="Amarillo"></button>
+          <button class="preset" data-color="#E67E22" style="background:#E67E22" title="Naranja"></button>
+        </div>
+      </div>
+    </div>
+
+    <button id="start-button" class="main-btn">🚀 Iniciar Juego</button>
+  </section>
+
+  <!-- ============================= -->
+  <!-- PANTALLA DE JUEGO             -->
+  <!-- ============================= -->
+  <section id="game-screen" class="screen">
+    <h1 class="title-glow">⭐ Memorama Galáctico ⭐</h1>
+
+    <div class="hud">
+      <div class="hud-item">👤 Jugador 1</div>
+      <div class="hud-item">🎯 Movimientos: <span id="moves">0</span></div>
+      <div class="hud-item">⏱️ Tiempo: <span id="timer">00:00</span></div>
+    </div>
+
+    <div id="game-board"></div>
+
+    <div class="game-actions">
+      <button id="reset-button" class="main-btn small">🔄 Reiniciar</button>
+      <button id="share-button" class="main-btn small" disabled>📤 Compartir</button>
+      <button id="home-button" class="main-btn small">🏠 Inicio</button>
+    </div>
+  </section>
+
+  <!-- ============================= -->
+  <!-- MODAL DE VICTORIA             -->
+  <!-- ============================= -->
+  <div id="win-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>🏆 ¡Victoria!</h2>
+      <p>¡Has restaurado el equilibrio en la galaxia!</p>
+      <p class="win-stats">
+        🎯 Movimientos: <strong id="win-moves">0</strong><br>
+        ⏱️ Tiempo: <strong id="win-time">00:00</strong>
+      </p>
+      <div class="modal-actions">
+        <button id="modal-share" class="main-btn small">📤 Compartir</button>
+        <button id="modal-reset" class="main-btn small">🔄 Jugar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
